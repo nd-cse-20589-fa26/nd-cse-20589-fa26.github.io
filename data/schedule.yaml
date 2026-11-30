@@ -361,6 +361,8 @@
         topics:         HTML
         items:
           - name:       Slides 31
+          - name:       Panopto
+            link:       https://notredame.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=24df6ebd-5b75-41c7-9a22-b5120127d7d5
         assignments:
           - Reading 11
 
