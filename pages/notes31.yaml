@@ -1,0 +1,355 @@
+title:  "Notes 31: HTML / CSS"
+body:   |
+
+  ## Logistics
+
+  - [Homework 10](homework10.html): Requirements
+
+  ## HTML: <span class="gold">Tour<span>
+
+  <strong class="warning">Hypertext Markup Language (HTML)</strong> is a <strong
+  class="special">declarative language</strong> that define the various parts of
+  a <strong class="comment">web page</strong>.
+
+  - A <strong class="warning">HTML</strong> document is **plain text** just like
+    <strong class="success">Python</strong>.
+
+  -   <div class="flex-col" markdown="1">
+
+      A <strong class="warning">HTML</strong> document consists of various
+      <strong class="special">tags</strong> that define the different sections
+      of a <strong class="comment">web page</strong>.
+
+      - Usually these <strong class="special">tags</strong> come in pairs:
+        `<tag>...</tag>`
+
+      - These <strong class="special">tags</strong> are the instructions that
+        tell the <strong class="info">client</strong> (ie. *web browser*) how to
+        **structure** the content.
+
+      - These <strong class="special">tags</strong> are like <strong
+        class="primary">objects</strong> and contain <strong
+        class="info">attributes</strong>.
+
+  ### Example: `hello.html` (<i class="muted">document</i>)
+
+  ```html
+  <!DOCTYPE html>
+  <html>          <!-- Discuss: Tags / Elements -->
+  <head>          <!-- Discuss: Head -->
+  </head>
+  <body>          <!-- Discuss: Body -->
+  Hello, World!
+  </body>
+  </html>
+  ```
+
+  Serve website using <strong class="success">Python</strong>.
+
+  ```bash
+  python3 -m http.server 9999
+  ```
+
+  ### Example: `hello.html` (<i class="muted">header</i>)
+
+  ```html
+  <head>
+  <!-- Discuss: Title, Meta -->
+  <title>Hello, World</title>
+  <meta name="author" content="pbui" />
+  </head>
+  ```
+
+  ### Example: `hello.html` (<i class="muted">body</i>)
+
+  ```html
+  <body>
+  <!-- Discuss: Headings -->
+  <h1>Hello, World!</h1>
+
+  <!-- Discuss: Paragraphs, Strong, Em -->
+  <p>
+  My name is <strong>Peter Bui</strong>.
+
+  <!-- Discuss: Anchor -->
+  I <em>love</em> programming in <a href="https://python.org">Python</a>!
+  </p>
+
+  <!-- Discuss: Lists -->
+  <ol>
+  <li>Dynamic</li>
+  <li>Interpreted</li>
+  </ol>
+
+  <!-- Discuss: Line break -->
+  <br/>
+
+  <!-- Discuss: Images, Attributes -->
+  <img src="https://yld.me/pkGA" alt="Software Systems">
+
+  <!-- Discuss: Table -->
+  <table>
+  <thead>
+    <th>Team</th>
+    <th>Mascot</th>
+  </thead>
+  <tbody>
+  <tr>
+    <td>Notre Dame</td>
+    <td>Leprechaun</td>
+  </tr>
+  <tr>
+    <td>Georgia</td>
+    <td>Bulldog</td>
+  </tr>
+  </tbody>
+  </table>
+
+  <!-- Discuss: Preformatted text -->
+  <pre>
+  print('Hello, World')
+  </pre>
+
+  </body>
+  ```
+
+  ## HTML: [greeting.py]
+
+  > Modify the [hello_app.py] from [Slides 27] to return a <strong
+  > class="warning">HTML</strong> form.
+
+  1.  <div class="flex-col" markdown="1">
+
+      Modify `do_METHOD` to return `text/html` rather than `text/plain`.
+
+          :::python
+          match result:
+              case int():  return self.write_error(result)
+              case str():  response, *args = result, 200, 'text/html' # TODO
+              case dict(): response, *args = json.dumps(result), 200, 'application/json'
+              case None:   response, *args = '', 200, 'text/plain'
+              case _:      response, *args = result
+          return self.write_text(response, *args) # type: ignore[arg-type]
+
+  2.  <div class="flex-col" markdown="1">
+
+      Implement `render_template`.
+
+          :::python
+          # Functions
+          def render_template(template_path: str, **template_arguments):
+              with open(template_path) as stream:
+                  template_string = stream.read()
+              return template_string.format(**template_arguments)
+
+  3.  <div class="flex-col" markdown="1">
+
+      Write `greeting.html`.
+
+          :::html
+          <!DOCTYPE html>
+          <html>
+          <head>
+              <title>Hello, World</title>
+          </head>
+          <body>
+              <p>{greeting}, {name}!</p>
+
+              <hr>
+
+              <form action="/greeting" method="get">
+                  <label for="name">Name:</label>
+                  <input type="text" name="name" placeholder="Name to greet..." value="{name}">
+                  <button type="submit">Greet!</button>
+              </form>
+
+              <hr>
+
+              <form action="/greeting" method="post">
+                  <label for="Greeting">Greeting:</label>
+                  <select name="greeting">
+                      <option>Hello</option>
+                      <option>Sup</option>
+                      <option>Hey</option>
+                      <option>Yo</option>
+                      <option>Salutations</option>
+                  </select>
+                  <button type="submit">Update Greeting!</button>
+              </form>
+          </body>
+          </html>
+
+  4.  <div class="flex-col" markdown="1">
+
+      Use `render_template` in `greet`.
+
+          :::python
+          @App.route('/greeting')
+          def greet(request):
+              name = request.query_data.get('name', App.default_name)
+              return render_template('greeting.html', greeting=App.greeting, name=name)
+
+          @App.route('/greeting', methods=['POST', 'PUT'])
+          def update(request):
+              App.greeting     = request.form_data.get('greeting', App.greeting)
+              App.default_name = request.form_data.get('name', App.default_name)
+              return greet(request)
+
+  [Slides 27]: slides27.html
+  [greeting.py]: https://github.com/nd-cse-20589-fa26/examples/blob/master/slides31/greeting.py
+  [hello_app.py]: https://github.com/nd-cse-20589-fa26/examples/blob/master/slides27/hello_app.py
+
+  ## HTML: [doornote.py]
+
+  > Modify the
+  [doornote.py](https://github.com/nd-cse-20589-fa26/examples/blob/master/slides30/doornote.py)
+  from [Slides 30] to provide a <strong > class="warning">HTML</strong> form to
+  post new messages and to update > existing ones.
+
+  ### Brainstorm
+
+  1. What methods should we add to `Database` to support viewing and updating a
+    specific `Message`?
+
+      - How can a `Message` <strong class="special">dataclass</strong> be useful?
+      - What new <strong class="warning">SQL</strong> statements do we need?
+
+  2. How can we support both <strong class="warning">HTML</strong> and <strong
+    class="info">JSON</strong> from the same **endpoint**?
+
+  ### `doornote.py`
+
+  ```python
+  # Classes
+
+  @dataclass
+  class Message:  # TODO
+      id:     int
+      room:   str
+      text:   str
+
+      def json(self) -> dict:
+          return {'id': self.id, 'room': self.room, 'text': self.text}
+
+  class Database:
+      ''' Database: Stored in SQLite'''
+
+      SQL_CREATE_MESSAGES = '''
+      CREATE TABLE IF NOT EXISTS Messages(
+          id          INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          room        VARCHAR(20) NOT NULL,
+          text        VARCHAR(500) NOT NULL -- Rename from messages
+      )
+      '''
+
+      SQL_INSERT_ROOM_MESSAGE  = 'INSERT INTO Messages(room, text) VALUES (?, ?)'
+      SQL_SELECT_ROOM_MESSAGES = 'SELECT id, room, text FROM Messages WHERE room=?'               # TODO
+      SQL_SELECT_ROOM_COUNT    = 'SELECT Count(*) FROM Messages WHERE room=?'
+      SQL_SELECT_MESSAGE       = 'SELECT id, room, text FROM Messages WHERE id=?'                 # TODO
+      SQL_UPDATE_MESSAGE       = 'UPDATE Messages SET text=? WHERE id=? RETURNING id, room, text' # TODO
+
+      def __init__(self, path='doornote.db'):
+          self.path = path
+          self.conn = sqlite3.connect(self.path)
+
+          with self.conn:
+              cursor = self.conn.cursor()
+              cursor.execute(self.SQL_CREATE_MESSAGES)
+
+      def messages(self, room: str) -> list[str]:
+          ''' Return messages associated with room. '''
+          with self.conn:
+              cursor = self.conn.cursor()
+              cursor.row_factory = lambda c, r: Message(r[0], r[1], r[2]) # TODO
+              cursor.execute(self.SQL_SELECT_ROOM_MESSAGES, (room,))
+              return cursor.fetchall()
+
+      def append(self, room: str, message: str):
+          ''' Add message to end of list associated with room. '''
+          with self.conn:
+              cursor = self.conn.cursor()
+              cursor.execute(self.SQL_INSERT_ROOM_MESSAGE, (room, message))
+
+      def count(self, room: str) -> int:
+          ''' Return number of messages for room. '''
+          with self.conn:
+              cursor = self.conn.cursor()
+              cursor.execute(self.SQL_SELECT_ROOM_COUNT, (room,))
+              return cursor.fetchone()[0]
+
+      def message(self, message_id: str) -> dict:   # TODO
+          with self.conn:
+              cursor = self.conn.cursor()
+              cursor.row_factory = lambda c, r: Message(r[0], r[1], r[2])
+              cursor.execute(self.SQL_SELECT_MESSAGE, (message_id,))
+              return cursor.fetchone()
+
+      def update(self, message_id: str, message_text: str) -> dict: # TODO
+          with self.conn:
+              cursor = self.conn.cursor()
+              cursor.row_factory = lambda c, r: Message(r[0], r[1], r[2])
+              cursor.execute(self.SQL_UPDATE_MESSAGE, (message_text, message_id))
+              return cursor.fetchone()
+
+  # Globals
+
+  App = Vial(HOST, PORT, {'db': Database()})
+
+  # Handlers
+
+  @App.route('/room/([a-z]+-[0-9]{3})')
+  def doornote_room_list(request, room: str) -> str|dict: # TODO: Rename from doornote_messages
+      messages = App.db.messages(room)
+
+      # TODO: Handle both HTML and JSON
+      if request.query_data.get('format') == 'json':
+          return {'room': room, 'messages': [m.json() for m in messages]}
+      else:
+          return render_template('room.html',
+              room     = room,
+              title    = f'Room: {room}',
+              messages = ''.join(f'<li><a href="/message/{m.id}">{m.text}</a></li>' for m in messages)
+          )
+
+  @App.route('/room/([a-z]+-[0-9]{3})', methods=['POST'])
+  def doornote_room_append(request, room: str) -> str|dict|int: # TODO: Rename from doornote_append
+      message = request.form_data.get('message')
+      if not message:
+          return 403
+
+      App.db.append(room, message)
+
+      # TODO: Handle both HTML and JSON
+      if request.form_data.get('format') == 'json':
+          return {'room': room, 'count': App.db.count(room)}
+      else:
+          return doornote_room_list(request, room)
+
+  @App.route('/message/([0-9]+)')
+  def doornote_message_view(request, message_id: str) -> str|dict:  # TODO
+      message = App.db.message(message_id)
+
+      # TODO: Handle both HTML and JSON
+      if request.query_data.get('format') == 'json':
+          return message.json()
+      else:
+          return render_template('message.html',
+              title        = f'Message: {message.id}',
+              message_id   = message.id,
+              message_room = message.room,
+              message_text = message.text,
+          )
+
+  @App.route('/message/([0-9]+)', methods=['POST'])
+  def doornote_message_update(request, message_id: str) -> str|dict: # TODO
+      message = App.db.update(message_id, request.form_data.get('message'))
+
+      # TODO: Handle both HTML and JSON
+      if request.query_data.get('format') == 'json':
+          return message.json()
+      else:
+          return doornote_message_view(request, message_id)
+  ```
+
+  [doornote.py]: https://github.com/nd-cse-20589-fa26/examples/blob/master/slides31/doornote.py
+  [Slides 30]: slides30.html
