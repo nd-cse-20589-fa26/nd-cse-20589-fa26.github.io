@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="static/ico/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="static/ico/favicon-16x16.png">
+<link rel="manifest" href="static/ico/site.webmanifest">
+<!-- Stylesheets -->
+<link rel="stylesheet" href="static/css/domer.css">
+<title>Notes 31: HTML / CSS</title>
+</head>
+<body>
+<header>
+<a class="logo" href="notes31-A.html">
+    <h1>Notes 31: HTML / CSS</h1>
+</a>
+<nav>
+    <ul>
+        <li><a href="index.html"><h4>Home</h4></a></li>
+        </ul>
+</nav></header>
+<main>
+<h2 id="logistics">Logistics<a class="headerlink" href="#logistics" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="homework10.html">Homework 10</a>: Requirements</li>
+</ul>
+<h2 id="html-tour">HTML: <span class="gold">Tour<span><a class="headerlink" href="#html-tour" title="Permanent link">&para;</a></h2>
+<p><strong class="warning">Hypertext Markup Language (HTML)</strong> is a <strong
+class="special">declarative language</strong> that define the various parts of
+a <strong class="comment">web page</strong>.</p>
+<ul>
+<li>
+<p>A <strong class="warning">HTML</strong> document is <strong>plain text</strong> just like
+  <strong class="success">Python</strong>.</p>
+</li>
+<li>
+<div class="flex-col" markdown="1">
+<p>A <strong class="warning">HTML</strong> document consists of various
+<strong class="special">tags</strong> that define the different sections
+of a <strong class="comment">web page</strong>.</p>
+<ul>
+<li>
+<p>Usually these <strong class="special">tags</strong> come in pairs:
+  <code>&lt;tag&gt;...&lt;/tag&gt;</code></p>
+</li>
+<li>
+<p>These <strong class="special">tags</strong> are the instructions that
+  tell the <strong class="info">client</strong> (ie. <em>web browser</em>) how to
+  <strong>structure</strong> the content.</p>
+</li>
+<li>
+<p>These <strong class="special">tags</strong> are like <strong
+  class="primary">objects</strong> and contain <strong
+  class="info">attributes</strong>.</p>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="example-hellohtml-document">Example: <code>hello.html</code> (<i class="muted">document</i>)<a class="headerlink" href="#example-hellohtml-document" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>          <span class="cm">&lt;!-- Discuss: Tags / Elements --&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>          <span class="cm">&lt;!-- Discuss: Head --&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>          <span class="cm">&lt;!-- Discuss: Body --&gt;</span>
+Hello, World!
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<p>Serve website using <strong class="success">Python</strong>.</p>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">9999</span>
+</code></pre></div>
+
+<h3 id="example-hellohtml-header">Example: <code>hello.html</code> (<i class="muted">header</i>)<a class="headerlink" href="#example-hellohtml-header" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="cm">&lt;!-- Discuss: Title, Meta --&gt;</span>
+<span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Hello, World<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;author&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;pbui&quot;</span> <span class="p">/&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<h3 id="example-hellohtml-body">Example: <code>hello.html</code> (<i class="muted">body</i>)<a class="headerlink" href="#example-hellohtml-body" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="cm">&lt;!-- Discuss: Headings --&gt;</span>
+<span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Hello, World!<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+
+<span class="cm">&lt;!-- Discuss: Paragraphs, Strong, Em --&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+My name is <span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Peter Bui<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span>.
+
+<span class="cm">&lt;!-- Discuss: Anchor --&gt;</span>
+I <span class="p">&lt;</span><span class="nt">em</span><span class="p">&gt;</span>love<span class="p">&lt;/</span><span class="nt">em</span><span class="p">&gt;</span> programming in <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;https://python.org&quot;</span><span class="p">&gt;</span>Python<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>!
+<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+
+<span class="cm">&lt;!-- Discuss: Lists --&gt;</span>
+<span class="p">&lt;</span><span class="nt">ol</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;</span>Dynamic<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;</span>Interpreted<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">ol</span><span class="p">&gt;</span>
+
+<span class="cm">&lt;!-- Discuss: Line break --&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">/&gt;</span>
+
+<span class="cm">&lt;!-- Discuss: Images, Attributes --&gt;</span>
+<span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;https://yld.me/pkGA&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;Software Systems&quot;</span><span class="p">&gt;</span>
+
+<span class="cm">&lt;!-- Discuss: Table --&gt;</span>
+<span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Team<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Mascot<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Notre Dame<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Leprechaun<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Georgia<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Bulldog<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+
+<span class="cm">&lt;!-- Discuss: Preformatted text --&gt;</span>
+<span class="p">&lt;</span><span class="nt">pre</span><span class="p">&gt;</span>
+print(&#39;Hello, World&#39;)
+<span class="p">&lt;/</span><span class="nt">pre</span><span class="p">&gt;</span>
+
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<h2 id="html-greetingpy">HTML: <a href="https://github.com/nd-cse-20589-fa26/examples/blob/master/slides31/greeting.py">greeting.py</a><a class="headerlink" href="#html-greetingpy" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Modify the <a href="https://github.com/nd-cse-20589-fa26/examples/blob/master/slides27/hello_app.py">hello_app.py</a> from <a href="slides27.html">Slides 27</a> to return a <strong
+class="warning">HTML</strong> form.</p>
+</blockquote>
+<ol>
+<li>
+<div class="flex-col" markdown="1">
+<p>Modify <code>do_METHOD</code> to return <code>text/html</code> rather than <code>text/plain</code>.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">match</span> <span class="n">result</span><span class="p">:</span>
+    <span class="k">case</span> <span class="nb">int</span><span class="p">():</span>  <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">write_error</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+    <span class="k">case</span> <span class="nb">str</span><span class="p">():</span>  <span class="n">response</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span> <span class="o">=</span> <span class="n">result</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="s1">&#39;text/html&#39;</span> <span class="c1"># TODO</span>
+    <span class="k">case</span> <span class="nb">dict</span><span class="p">():</span> <span class="n">response</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="mi">200</span><span class="p">,</span> <span class="s1">&#39;application/json&#39;</span>
+    <span class="n">case</span> <span class="kc">None</span><span class="p">:</span>   <span class="n">response</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="s1">&#39;text/plain&#39;</span>
+    <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>      <span class="n">response</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span> <span class="o">=</span> <span class="n">result</span>
+<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span> <span class="c1"># type: ignore[arg-type]</span>
+</code></pre></div>
+
+</li>
+<li>
+<div class="flex-col" markdown="1">
+<p>Implement <code>render_template</code>.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Functions</span>
+<span class="k">def</span> <span class="nf">render_template</span><span class="p">(</span><span class="n">template_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">template_arguments</span><span class="p">):</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">template_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+        <span class="n">template_string</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">template_string</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">template_arguments</span><span class="p">)</span>
+</code></pre></div>
+
+</li>
+<li>
+<div class="flex-col" markdown="1">
+<p>Write <code>greeting.html</code>.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Hello, World<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>{greeting}, {name}!<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+
+    <span class="p">&lt;</span><span class="nt">hr</span><span class="p">&gt;</span>
+
+    <span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;/greeting&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;get&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;name&quot;</span><span class="p">&gt;</span>Name:<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">&quot;Name to greet...&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;{name}&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Greet!<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+
+    <span class="p">&lt;</span><span class="nt">hr</span><span class="p">&gt;</span>
+
+    <span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;/greeting&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;Greeting&quot;</span><span class="p">&gt;</span>Greeting:<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">select</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;greeting&quot;</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">option</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">option</span><span class="p">&gt;</span>Sup<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">option</span><span class="p">&gt;</span>Hey<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">option</span><span class="p">&gt;</span>Yo<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">option</span><span class="p">&gt;</span>Salutations<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+        <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Update Greeting!<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+
+</li>
+<li>
+<div class="flex-col" markdown="1">
+<p>Use <code>render_template</code> in <code>greet</code>.</p>
+<div class="codehilite"><pre><span></span><code><span class="nd">@App</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/greeting&#39;</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">greet</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">query_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="n">App</span><span class="o">.</span><span class="n">default_name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span><span class="s1">&#39;greeting.html&#39;</span><span class="p">,</span> <span class="n">greeting</span><span class="o">=</span><span class="n">App</span><span class="o">.</span><span class="n">greeting</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+
+<span class="nd">@App</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/greeting&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">,</span> <span class="s1">&#39;PUT&#39;</span><span class="p">])</span>
+<span class="k">def</span> <span class="nf">update</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="n">App</span><span class="o">.</span><span class="n">greeting</span>     <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;greeting&#39;</span><span class="p">,</span> <span class="n">App</span><span class="o">.</span><span class="n">greeting</span><span class="p">)</span>
+    <span class="n">App</span><span class="o">.</span><span class="n">default_name</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="n">App</span><span class="o">.</span><span class="n">default_name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">greet</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+</code></pre></div>
+
+</li>
+</ol>
+<h2 id="html-doornotepy">HTML: <a href="https://github.com/nd-cse-20589-fa26/examples/blob/master/slides31/doornote.py">doornote.py</a><a class="headerlink" href="#html-doornotepy" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Modify the
+<a href="https://github.com/nd-cse-20589-fa26/examples/blob/master/slides30/doornote.py">doornote.py</a>
+from <a href="slides30.html">Slides 30</a> to provide a <strong > class="warning"&gt;HTML</strong> form to
+post new messages and to update &gt; existing ones.</p>
+</blockquote>
+<h3 id="brainstorm">Brainstorm<a class="headerlink" href="#brainstorm" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>What methods should we add to <code>Database</code> to support viewing and updating a
+  specific <code>Message</code>?</p>
+<ul>
+<li>How can a <code>Message</code> <strong class="special">dataclass</strong> be useful?</li>
+<li>What new <strong class="warning">SQL</strong> statements do we need?</li>
+</ul>
+</li>
+<li>
+<p>How can we support both <strong class="warning">HTML</strong> and <strong
+  class="info">JSON</strong> from the same <strong>endpoint</strong>?</p>
+</li>
+</ol>
+<h3 id="doornotepy"><code>doornote.py</code><a class="headerlink" href="#doornotepy" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Classes</span>
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span> <span class="nc">Message</span><span class="p">:</span>  <span class="c1"># TODO</span>
+    <span class="nb">id</span><span class="p">:</span>     <span class="nb">int</span>
+    <span class="n">room</span><span class="p">:</span>   <span class="nb">str</span>
+    <span class="n">text</span><span class="p">:</span>   <span class="nb">str</span>
+
+    <span class="k">def</span> <span class="nf">json</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="s1">&#39;room&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">room</span><span class="p">,</span> <span class="s1">&#39;text&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">}</span>
+
+<span class="k">class</span> <span class="nc">Database</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39; Database: Stored in SQLite&#39;&#39;&#39;</span>
+
+    <span class="n">SQL_CREATE_MESSAGES</span> <span class="o">=</span> <span class="s1">&#39;&#39;&#39;</span>
+<span class="s1">    CREATE TABLE IF NOT EXISTS Messages(</span>
+<span class="s1">        id          INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,</span>
+<span class="s1">        room        VARCHAR(20) NOT NULL,</span>
+<span class="s1">        text        VARCHAR(500) NOT NULL -- Rename from messages</span>
+<span class="s1">    )</span>
+<span class="s1">    &#39;&#39;&#39;</span>
+
+    <span class="n">SQL_INSERT_ROOM_MESSAGE</span>  <span class="o">=</span> <span class="s1">&#39;INSERT INTO Messages(room, text) VALUES (?, ?)&#39;</span>
+    <span class="n">SQL_SELECT_ROOM_MESSAGES</span> <span class="o">=</span> <span class="s1">&#39;SELECT id, room, text FROM Messages WHERE room=?&#39;</span>               <span class="c1"># TODO</span>
+    <span class="n">SQL_SELECT_ROOM_COUNT</span>    <span class="o">=</span> <span class="s1">&#39;SELECT Count(*) FROM Messages WHERE room=?&#39;</span>
+    <span class="n">SQL_SELECT_MESSAGE</span>       <span class="o">=</span> <span class="s1">&#39;SELECT id, room, text FROM Messages WHERE id=?&#39;</span>                 <span class="c1"># TODO</span>
+    <span class="n">SQL_UPDATE_MESSAGE</span>       <span class="o">=</span> <span class="s1">&#39;UPDATE Messages SET text=? WHERE id=? RETURNING id, room, text&#39;</span> <span class="c1"># TODO</span>
+
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s1">&#39;doornote.db&#39;</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="n">path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conn</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="p">:</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SQL_CREATE_MESSAGES</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">messages</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">room</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39; Return messages associated with room. &#39;&#39;&#39;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="p">:</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">row_factory</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">c</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">Message</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="c1"># TODO</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SQL_SELECT_ROOM_MESSAGES</span><span class="p">,</span> <span class="p">(</span><span class="n">room</span><span class="p">,))</span>
+            <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+
+    <span class="k">def</span> <span class="nf">append</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">room</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39; Add message to end of list associated with room. &#39;&#39;&#39;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="p">:</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SQL_INSERT_ROOM_MESSAGE</span><span class="p">,</span> <span class="p">(</span><span class="n">room</span><span class="p">,</span> <span class="n">message</span><span class="p">))</span>
+
+    <span class="k">def</span> <span class="nf">count</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">room</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39; Return number of messages for room. &#39;&#39;&#39;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="p">:</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SQL_SELECT_ROOM_COUNT</span><span class="p">,</span> <span class="p">(</span><span class="n">room</span><span class="p">,))</span>
+            <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="k">def</span> <span class="nf">message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>   <span class="c1"># TODO</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="p">:</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">row_factory</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">c</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">Message</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SQL_SELECT_MESSAGE</span><span class="p">,</span> <span class="p">(</span><span class="n">message_id</span><span class="p">,))</span>
+            <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+
+    <span class="k">def</span> <span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">message_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span> <span class="c1"># TODO</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="p">:</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">row_factory</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">c</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">Message</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SQL_UPDATE_MESSAGE</span><span class="p">,</span> <span class="p">(</span><span class="n">message_text</span><span class="p">,</span> <span class="n">message_id</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+
+<span class="c1"># Globals</span>
+
+<span class="n">App</span> <span class="o">=</span> <span class="n">Vial</span><span class="p">(</span><span class="n">HOST</span><span class="p">,</span> <span class="n">PORT</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;db&#39;</span><span class="p">:</span> <span class="n">Database</span><span class="p">()})</span>
+
+<span class="c1"># Handlers</span>
+
+<span class="nd">@App</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/room/([a-z]+-[0-9]</span><span class="si">{3}</span><span class="s1">)&#39;</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">doornote_room_list</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">room</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="o">|</span><span class="nb">dict</span><span class="p">:</span> <span class="c1"># TODO: Rename from doornote_messages</span>
+    <span class="n">messages</span> <span class="o">=</span> <span class="n">App</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">messages</span><span class="p">(</span><span class="n">room</span><span class="p">)</span>
+
+    <span class="c1"># TODO: Handle both HTML and JSON</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">query_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;format&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;json&#39;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;room&#39;</span><span class="p">:</span> <span class="n">room</span><span class="p">,</span> <span class="s1">&#39;messages&#39;</span><span class="p">:</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">json</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">messages</span><span class="p">]}</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span><span class="s1">&#39;room.html&#39;</span><span class="p">,</span>
+            <span class="n">room</span>     <span class="o">=</span> <span class="n">room</span><span class="p">,</span>
+            <span class="n">title</span>    <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;Room: </span><span class="si">{</span><span class="n">room</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+            <span class="n">messages</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;&lt;li&gt;&lt;a href=&quot;/message/</span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s1">&quot;&gt;</span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s1">&lt;/a&gt;&lt;/li&gt;&#39;</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">messages</span><span class="p">)</span>
+        <span class="p">)</span>
+
+<span class="nd">@App</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/room/([a-z]+-[0-9]</span><span class="si">{3}</span><span class="s1">)&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="k">def</span> <span class="nf">doornote_room_append</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">room</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="o">|</span><span class="nb">dict</span><span class="o">|</span><span class="nb">int</span><span class="p">:</span> <span class="c1"># TODO: Rename from doornote_append</span>
+    <span class="n">message</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;message&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">message</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">403</span>
+
+    <span class="n">App</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">room</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span>
+
+    <span class="c1"># TODO: Handle both HTML and JSON</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">form_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;format&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;json&#39;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;room&#39;</span><span class="p">:</span> <span class="n">room</span><span class="p">,</span> <span class="s1">&#39;count&#39;</span><span class="p">:</span> <span class="n">App</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">room</span><span class="p">)}</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">doornote_room_list</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">room</span><span class="p">)</span>
+
+<span class="nd">@App</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/message/([0-9]+)&#39;</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">doornote_message_view</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">message_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="o">|</span><span class="nb">dict</span><span class="p">:</span>  <span class="c1"># TODO</span>
+    <span class="n">message</span> <span class="o">=</span> <span class="n">App</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">message_id</span><span class="p">)</span>
+
+    <span class="c1"># TODO: Handle both HTML and JSON</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">query_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;format&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;json&#39;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">message</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span><span class="s1">&#39;message.html&#39;</span><span class="p">,</span>
+            <span class="n">title</span>        <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;Message: </span><span class="si">{</span><span class="n">message</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+            <span class="n">message_id</span>   <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="n">message_room</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">room</span><span class="p">,</span>
+            <span class="n">message_text</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">text</span><span class="p">,</span>
+        <span class="p">)</span>
+
+<span class="nd">@App</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/message/([0-9]+)&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="k">def</span> <span class="nf">doornote_message_update</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">message_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="o">|</span><span class="nb">dict</span><span class="p">:</span> <span class="c1"># TODO</span>
+    <span class="n">message</span> <span class="o">=</span> <span class="n">App</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">message_id</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">form_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;message&#39;</span><span class="p">))</span>
+
+    <span class="c1"># TODO: Handle both HTML and JSON</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">query_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;format&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;json&#39;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">message</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">doornote_message_view</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">message_id</span><span class="p">)</span>
+</code></pre></div>
+</main>
+<footer>
+Built using <a href="https://python.org">Python</a>
+and <a href="https://jinja.palletsprojects.com">Jinja</a>
+with colors from 
+<a href="https://onmessage.nd.edu/university-branding/colors/">Notre Dame</a>, 
+<a href="https://spreadsheet.dev/how-to-get-the-hexadecimal-codes-of-colors-in-google-sheets">Google Docs</a>, and 
+<a href="https://nordtheme.com">Nord Theme</a>,
+and icons from <a href="https://pictogrammers.com/library/mdi/">Material Design Icons</a>.</footer>
+</body>
+</html>
