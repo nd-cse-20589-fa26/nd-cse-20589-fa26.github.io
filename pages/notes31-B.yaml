@@ -1,0 +1,301 @@
+title:  "Notes 31-B: HTML / CSS"
+body:   |
+
+  ## Logistics
+
+  - [Homework 10](homework10.html): Requirements
+
+  ## HTML: [doornote.py] (<i class="muted">v1</i>)
+
+  > Modify the
+  [doornote.py](https://github.com/nd-cse-20589-fa26/examples/blob/master/slides30/doornote.py)
+  from [Slides 30] to provide a <strong > class="warning">HTML</strong> form to
+  post new messages and to update existing ones.
+
+  ### Brainstorm
+
+  1.  <div class="flex-col" markdown="1">
+
+      What methods should we add to `Database` to support viewing and updating
+      a specific `Message`?
+
+      - How can a `Message` <strong class="special">dataclass</strong> be useful?
+      - What new <strong class="warning">SQL</strong> statements do we need?
+
+  2. How can we support both <strong class="warning">HTML</strong> and <strong
+    class="info">JSON</strong> from the same **endpoint**?
+
+  ### `doornote.py`
+
+  ```python
+  # Classes
+
+  # TODO: Add Message class to model Message row
+  @dataclass
+  class Message:
+      id:     int
+      room:   str
+      text:   str
+
+      def json(self) -> dict:
+          return {'id': self.id, 'room': self.room, 'text': self.text}
+
+  class Database:
+      ''' Database: Stored in SQLite'''
+
+      # TODO: Change messages COLUMN to text
+      SQL_CREATE_MESSAGES = '''
+      CREATE TABLE IF NOT EXISTS Messages(
+          id          INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          room        VARCHAR(20) NOT NULL,
+          text        VARCHAR(500) NOT NULL
+      )
+      '''
+
+      # TODO: Modify SQL statements to use new text COLUMN
+      SQL_INSERT_ROOM_MESSAGE  = 'INSERT INTO Messages(room, text) VALUES (?, ?)'
+      SQL_SELECT_ROOM_MESSAGES = 'SELECT id, room, text FROM Messages WHERE room=?'
+      SQL_SELECT_ROOM_COUNT    = 'SELECT Count(*) FROM Messages WHERE room=?'
+
+      # TODO: Add SQL statement to get specific Message
+      SQL_SELECT_MESSAGE       = 'SELECT id, room, text FROM Messages WHERE id=?'
+
+      # TODO: Add SQL statement to update specific Message with new text
+      SQL_UPDATE_MESSAGE       = 'UPDATE Messages SET text=? WHERE id=? RETURNING id, room, text'
+      ...
+      def messages(self, room: str) -> list[str]:
+          ''' Return messages associated with room. '''
+          with self.conn:
+              cursor = self.conn.cursor()
+              # TODO: Use row_factory to convert rows into Message objects
+              cursor.row_factory = lambda c, r: Message(r[0], r[1], r[2])
+              cursor.execute(self.SQL_SELECT_ROOM_MESSAGES, (room,))
+              return cursor.fetchall()
+      ...
+      # TODO: Add message method to get specific message
+      def message(self, message_id: str) -> dict:
+          with self.conn:
+              cursor = self.conn.cursor()
+              cursor.row_factory = lambda c, r: Message(*r)
+              cursor.execute(self.SQL_SELECT_MESSAGE, (message_id,))
+              return cursor.fetchone()
+
+      # TODO: Add update method to update specific message
+      def update(self, message_id: str, message_text: str) -> dict:
+          with self.conn:
+              cursor = self.conn.cursor()
+              cursor.row_factory = lambda c, r: Message(*r)
+              cursor.execute(self.SQL_UPDATE_MESSAGE, (message_text, message_id))
+              return cursor.fetchone()
+  ...
+  # Handlers
+
+  # TODO: Rename from doornote_messages to doornote_room_list
+  @App.route('/room/([a-z]+-[0-9]{3})')
+  def doornote_room_list(request, room: str) -> str|dict:
+      messages = App.db.messages(room)
+
+      # TODO: Handle both HTML and JSON
+      if request.query_data.get('format') == 'json':
+          return {'room': room, 'messages': [m.json() for m in messages]}
+      else:
+          return render_template('room.html',
+              room     = room,
+              title    = f'Room: {room}',
+              messages = ''.join(f'<li><a href="/message/{m.id}">{m.text}</a></li>' for m in messages)
+          )
+
+  # TODO: Rename from doornote_append to doornote_room_append
+  @App.route('/room/([a-z]+-[0-9]{3})', methods=['POST'])
+  def doornote_room_append(request, room: str) -> str|dict|int:
+      message = request.form_data.get('message')
+      if not message:
+          return 403
+
+      App.db.append(room, message)
+
+      # TODO: Handle both HTML and JSON
+      if request.form_data.get('format') == 'json':
+          return {'room': room, 'count': App.db.count(room)}
+      else:
+          return doornote_room_list(request, room)
+
+  # TODO: Add message endpoint to get specific message
+  @App.route('/message/([0-9]+)')
+  def doornote_message_view(request, message_id: str) -> str|dict:
+      message = App.db.message(message_id)
+
+      # TODO: Handle both HTML and JSON
+      if request.query_data.get('format') == 'json':
+          return message.json()
+      else:
+          return render_template('message.html',
+              title        = f'Message: {message.id}',
+              message_id   = message.id,
+              message_room = message.room,
+              message_text = message.text,
+          )
+
+  # TODO: Add message endpoint to update specific message
+  @App.route('/message/([0-9]+)', methods=['POST'])
+  def doornote_message_update(request, message_id: str) -> str|dict:
+      message = App.db.update(message_id, request.form_data.get('message'))
+
+      # TODO: Handle both HTML and JSON
+      if request.query_data.get('format') == 'json':
+          return message.json()
+      else:
+          return doornote_message_view(request, message_id)
+  ```
+
+  ### `room.html`
+
+  ```html
+  <!DOCTYPE html>
+  <html>
+  <head>
+      <title>{title}</title>
+  </head>
+  <body>
+      <ol>{messages}</ol>
+
+      <form action"/room/{room}" method="post">
+          <label for="message">Message:</label><br>
+          <textarea name="message" rows="5" cols="40" placeholder="Write your message here..." required></textarea><br>
+          <button type="submit">Post Door Note</button>
+      </form>
+  </body>
+  </html>
+  ```
+
+  ### `message.html`
+
+  ```html
+  <!DOCTYPE html>
+  <html>
+  <head>
+      <title>{title}</title>
+  </head>
+  <body>
+      <form action"/message/{message_id}" method="post">
+          <label for="message">Message:</label>
+          <br>
+          <textarea name="message" rows="5" cols="40" required>{message_text}</textarea>
+          <br>
+          <button type="submit">Update Door Note</button>
+      </form>
+      <p>Posted in <a href="/room/{message_room}">{message_room}</a></p>
+  </body>
+  </html>
+  ```
+
+  [doornote.py]: https://github.com/nd-cse-20589-fa26/examples/blob/master/slides31/doornote.py
+  [Slides 30]: slides30.html
+
+  ## HTML: [doornote.py] (<i class="muted">v2</i>)
+
+  > Add `/` endpoint that lists all **rooms**.
+
+  ### Brainstorm
+
+  1. What method should we add to `Database` to support listing all available **rooms**?
+
+  ### `doornote.py`
+
+  ```python
+  class Database:
+      ''' Database: Stored in SQLite'''
+      ...
+      SQL_SELECT_ROOMS         = 'SELECT DISTINCT room FROM Messages'
+      ...
+      def rooms(self) -> list[str]:
+          with self.conn:
+              cursor = self.conn.cursor()
+              cursor.row_factory = lambda c, r: r[0]
+              cursor.execute(self.SQL_SELECT_ROOMS)
+              return cursor.fetchall()
+  ...
+  @App.route('/')
+  def doornote_index(request) -> str|dict:
+      rooms = App.db.rooms()
+
+      if request.query_data.get('format') == 'json':
+          return {'rooms': rooms}
+      else:
+          return render_template('index.html',
+              rooms = ''.join(f'<li><a href="/room/{r}">{r}</a></li>' for r in rooms)
+          )
+  ```
+
+  ### `index.html`
+
+  ```html
+  <!DOCTYPE html>
+  <html>
+  <head>
+      <title>Rooms</title>
+  </head>
+  <body>
+      <ol>{rooms}</ol>
+  </body>
+  </html>
+  ```
+
+  ## HTML: [doornote.py] (<i class="muted">v3</i>)
+
+  > Add a <strong class="info">CSS</strong> stylesheet that uses [Notre Dame Colors](https://onmessage.nd.edu/university-branding/colors/).
+
+  ### Brainstorm
+
+  1. How would we get all endpoints to use the same <strong class="info">CSS</strong> stylesheet?
+
+  ### `doornote.py`
+
+  ```python
+  @App.route('/css')
+  def doornote_css(request) -> tuple[str, int, str]:
+      with open('stylesheet.css') as stream:
+          css_string = stream.read()
+      return css_string, 200, 'text/css'
+  ```
+
+  ### `index.html`, `message.html`, `room.html`
+
+  ```html
+  <!DOCTYPE html>
+  <html>
+  <head>
+      ...
+      <link rel="stylesheet" href="/css"/>
+  </head>
+  ```
+
+  ### `stylesheet.css`
+
+  ```css
+  body {
+      font-family: "Ubuntu Sans Mono", "monospace";
+      margin: 10px;
+      padding: 10px;
+      background: #efe9d9;
+      color: #0c2340;
+  }
+
+  a {
+      text-decoration: none;
+  }
+
+  a:hover {
+      text-decoration: underline;
+  }
+
+  li::marker {
+      color: #0a843d;
+      font-weight: bold;
+  }
+
+  label {
+      line-height: 1.5rem;
+      font-weight: bold;
+  }
+  ```
