@@ -370,6 +370,8 @@
         topics:         HTML, CSS
         items:
           - name:       Slides 31
+          - name:       Panopto
+            link:       https://notredame.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=6a10342a-05ed-4dd1-9abf-b51401261c7a
 
       - date:           Fri 12/04
         topics:         CSS
