@@ -1,0 +1,44 @@
+title:  "Extra Credit 03"
+body:   |
+
+    For up to **1.0** points of extra credit, you may do both of the following
+    **Extra Credit** opportunities by **Wednesday, December 9**:
+
+    ## Extra Credit 03-A: <span class="gold">Exam Corrections</span> (<i class="muted">0.5 Points</i>)
+
+    Correct **all** of **Exam 03** and then meet with a **teaching assistant**
+    during their office hours to explain the corrections you made.
+
+    If you cannot figure out the correct solutions, then you can alternatively
+    go to their office hours with **specific written questions** and discuss
+    the solutions.
+
+    <div class="alert warning-bg" markdown="1">
+
+    This meeting should be no more than `10`-`15` minutes.
+
+    </div>
+
+    ## Extra Credit 03-B: <span class="gold">Web Site</span> (<i class="muted">0.5 Points</i>)
+
+    Host your [Homework 10] **web application** publically on a **cloud
+    platform** such as:
+
+    - [Amazon Web Services](https://aws.amazon.com/free/)
+    - [Azure](https://azure.microsoft.com/en-us/pricing/free-services)
+    - [Google Cloud](https://cloud.google.com/free)
+    - [Digital Ocean](https://www.digitalocean.com/)
+    - [Vultr](https://www.vultr.com/)
+    - [Linode](https://www.linode.com/)
+
+    Your **web application** must be accessible via a public **IP Address** or
+    **domain** and demonstrate full functionality.
+
+    <div class="alert success-bg" markdown="1">
+
+    Demonstrate this during [Interview 04].
+
+    </div>
+
+    [Homework 10]: homework10.html
+    [Interview 04]: interview04.html
