@@ -1,0 +1,60 @@
+title:      Interview 04
+body:       |
+
+    Next week, you will have the opportunity to demonstrate your **web
+    application** from [Homework 10] with the instructor or a teaching
+    assistant in a `15` minute in-person **coding interview**.
+
+    For the interview, it is recommended that you have a `5` minute slide deck
+    that highlights the key features of your **web application** and how it
+    meets all the **requirements** detailed in [Homework 10].
+
+    After your brief presentation, the interviewer may ask that you make a
+    **small modification** to your **web application** to test how familiar you
+    are with various aspects of the full stack.
+
+    ## Scheduling
+
+    To schedule a **coding interview** appointment, put your **netid** (ie.
+    `pbui`) in an open cell in a timeslot with an interviewer in the following:
+
+    <div class="centered">
+      <a href="https://docs.google.com/spreadsheets/d/1XDhqD_euDRDem0VVKr6MgXdJ08OwV_4PYbcJa2K5dfU/edit?usp=sharing" class="badge warning-btn" target="_new" style="font-size: 150%;">Interview 04 Spreadsheet</a>
+    </div>
+
+    The location of the interviewer can be found in the **Locations** tab of
+    the [Interview 04 Spreadsheet].
+
+    <div class="alert warning-bg" markdown="1">
+
+    ### <i class="icon icon-medium">{{ "calendar-clock" | embed_icon }}</i> Scheduling Deadline
+
+    For planning purposes, please schedule your **Interview 04** appointment by
+    **midnight, Friday, December 4**.
+
+    You may only signup for **one** appointment timeslot.
+
+    </div>
+
+    [Interview 04 Spreadsheet]: https://docs.google.com/spreadsheets/d/1XDhqD_euDRDem0VVKr6MgXdJ08OwV_4PYbcJa2K5dfU/edit?usp=sharing
+    [Homework 10]: interview10.html
+
+    <div class="alert warning-bg" markdown="1">
+
+    ### <i class="icon icon-medium">{{ "alert" | embed_icon }}</i> Consulting Resources
+
+    As with your **Reading** and **Homework** assignments, you are allowed to
+    consult the course texts, slides, notes, the Internet, and even **AI
+    tools**.  However, you cannot communicate with anyone else nor can you ask
+    an **AI tool** to generate a solution.
+
+    Be mindful that the interviewer is assessing your **proficiency** and how
+    much you have **internalized**.  Over reliance on any external resource
+    will be viewed **negatively** in regards to your **mastery** of the material.
+
+    </div>
+
+    [git]: https://git-scm.com/
+    [GitHub]: https://github.com/
+    [curl]: https://curl.haxx.se/docs/manpage.html
+    [wget]: http://man7.org/linux/man-pages/man1/wget.1.html
