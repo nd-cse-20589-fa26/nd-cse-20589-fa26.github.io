@@ -175,6 +175,9 @@ body:       |
   - `$WEB_APPLICATION.test`
   - `vial.py`
 
+  You should also include any `html` templates or `css` stylesheets used in
+  your **web application**.
+
   <div class="alert info-bg" markdown="1">
 
   Replace `$WEB_APPLICATION` with whatever you named your project.
@@ -186,7 +189,7 @@ body:       |
       # Make sure you have already completed Activity 0: Preparation
       #-----------------------------------------------------------------------
       ...
-      $ git add *.db *.py *.test                # Mark changes for commit
+      $ git add *.db *.py *.test *.css *.html   # Mark changes for commit
       $ git commit -m "Homework 10"             # Record changes
       $ git push -u origin homework10           # Push branch to GitHub
 
