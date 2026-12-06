@@ -140,7 +140,7 @@ body:       |
     <ul>
       <li><b>Must</b> use automatically start <b>web application</b>.</li>
       <li><b>Must</b> use <code>unittest</code> to test every <b>REST API</b> endpoint.</li>
-      <li><b>Must</b> use check for both successful requests and failed requests.</li>
+      <li><b>Must</b> check for both successful requests and failed requests.</li>
     </ul>
     </td>
   </tr>
@@ -175,8 +175,8 @@ body:       |
   - `$WEB_APPLICATION.test`
   - `vial.py`
 
-  You should also include any `html` templates or `css` stylesheets used in
-  your **web application**.
+  You should also include any `html` templates, `css` stylesheets, or assets
+  such as images used in your **web application**.
 
   <div class="alert info-bg" markdown="1">
 
