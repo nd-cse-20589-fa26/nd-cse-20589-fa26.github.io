@@ -85,7 +85,7 @@
             link:       https://notredame.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=1ce1498c-261e-4208-8a84-b4c20116b0cd
 
       - date:           Sat 09/12
-        topics:         '<i class="muted">Weather, Mastodon</i>'
+        topics:         '<i class="muted">Weather, SearXNG</i>'
         assignments:
           - Homework 03
 
@@ -377,6 +377,8 @@
         topics:         CSS
         items:
           - name:       Slides 31
+          - name:       Panopto
+            link:       https://notredame.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=994f68fc-433a-4f24-9083-b516011d7018
 
       - date:           Sat 12/05
         topics:         '<i class="muted">WebApp</i>'
@@ -388,11 +390,12 @@
       - date:           Mon 12/07
         items:
           - name:       Checklist 04
+            link:       checklist04.html
+          - name:       Panopto
+            link:       https://notredame.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=a7715c71-3578-443d-96bc-b5190121780a
 
       - date:           Wed 12/09
-        topics:         The Hacker Ethic
-        items:
-          - name:       Slides 35
+        topics:         Slacking and Hacking
         assignments:
           - Interview 04
 
