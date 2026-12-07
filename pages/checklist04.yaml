@@ -1,0 +1,200 @@
+title:      Checklist 04
+body:       |
+
+    ## Overview
+
+    Here is a general outline of the **key concepts** (*arranged by topic*)
+    that you should know for **Exam 04**.
+
+    The exam will have the following format:
+
+    1. **Using the Unix Shell**
+    2. **Creating a Database**
+    3. **Defining Endpoints**
+    4. **Calling REST API**
+    5. **Hacking**
+
+    Parts `1` through `4` are to be done first on **paper**. Once that portion
+    is completed and submitted, you will do part `5` on your own computer and
+    submit code to your **assignments** repository.
+
+    <div class="alert info-bg" markdown="1">
+
+    ### <i class="icon icon-medium">{{ "check-all" | embed_icon }}</i> Representative, But Not Exhaustive
+
+    This checklist is meant to be representative, rather than exhaustive (ie.
+    there may be questions that show up on the exam that are not shown below).
+
+    </div>
+
+    ## Logistics
+
+    **Exam 04** will take place during our normal lecture session on
+    **Wednesday, December 16** from **10:30 AM - 12:30 PM** in **303 Cushing
+    Hall**.
+
+    As noted above, the first portion of the exam with be on **paper**, while
+    the remaining component with require **coding** and submitting work to your
+    **assignments** [GitHub] repository.
+
+    During the **paper** portion of the exam, students will only be allowed to
+    use **four cheatsheets**.  This **paper** component of the exam must be
+    submitted before students can access the **coding** section.
+
+    For the **coding** portion, students will use their own computer, and thus
+    are permitted access to any material in their textbooks, notes,
+    assignments, and the Internet.
+
+    <div class="alert warning-bg"  markdown="1">
+
+    ### <i class="icon icon-medium">{{ "search-web" | embed_icon }}</i> No AI Web Search
+
+    If you need to search for some information during the **coding** portion of
+    the exam, then you can only use a **search engine** that does not provide
+    **AI overviews** such as:
+
+    - [SearXNG](https://searx.ndlug.org)
+    - [DuckDuckGo (NoAI)](https://noai.duckduckgo.com/)
+
+    </div>
+
+    <div class="alert danger-bg"  markdown="1">
+
+    ### <i class="icon icon-medium">{{ "alert" | embed_icon }}</i> Honor Code Violations
+
+    Although students are allowed to use their computers and the Internet
+    during the **coding** portion of the exam, students **may not communicate
+    with others** or **solicit answers from others**.  **Nor may they use AI
+    tools** such as **ChatGPT** or **Co-Pilot** during the exam.  Students
+    caught sharing solutions or violating any portion of the honor code will
+    **receive a zero on the exam**.
+
+    Furthermore, students are not allowed to consult, copy, or share material
+    from previous sections of this course.
+
+    </div>
+
+    [GitHub]: https://github.com
+
+    ## Using the Unix Shell
+
+    You should be familiar with the following:
+
+    1. How to use `git`.
+    2. How to create **files** and **directories**.
+    3. How to copy **files** and **directories**.
+    4. How to use **relative paths**.
+    5. How to construct **pipelines** using common **filters**.
+    6. How to run a **Python** script.
+
+    <div class="alert success-bg" markdown="1">
+
+    ### <i class="icon icon-medium">{{ "help" | embed_icon }}</i> Sample Questions
+
+    How would you do the following:
+
+    1. Create and go to a `practice04` directory.
+    2. Copy the `weather.py` script from **Homework 03** to directory.
+    3. Count how many times the word `weather` appears in the script.
+    4. Run the script.
+
+    </div>
+
+    ## Creating a Database
+
+    You should be familiar with the following:
+
+    1. How to create a `Database` class that uses **SQLite** internally.
+    2. How to define basic **SQL** statements such as `INSERT` and `SELECT`.
+    3. How to use those **SQL** statements to implement methods that **execute** them and **fetch** data.
+    4. How to **sort** data.
+    5. How to **read** data from a file.
+    6. How to `raise` and `catch` **exceptions** in **Python**.
+    7. How to identify the four **object-oriented programming principles**.
+    8. How to identify the common **protocols** in **Python**.
+
+    <div class="alert success-bg" markdown="1">
+
+    ### <i class="icon icon-medium">{{ "help" | embed_icon }}</i> Sample Questions
+
+    How would you do the following:
+
+    1. Create a `Database` class that maps **college** to **conference**.
+    2. Define a **SQL** statement that returns all the **colleges** from a particular **conference**.
+    3. Implement a method that uses the **SQL** statement to return all the **colleges** from a particular college in sorted order.
+    4. Define a **SQL** statement that returns all the **conferences**.
+    5. Implement a method that uses the **SQL** statement to return all the **conferences** in sorted order.
+
+    </div>
+
+    ## Defining Endpoints
+
+    You should be familiar with the following:
+
+    1. How to use basic **HTML** elements such as: `a`, `p`, `li`, `img`.
+    2. How to use a `Database` class in a **REST** API.
+    3. How to define an **endpoint** with `vial.py`
+    4. How to use `render_template` from `vial.py`
+    5. How to access **query data** or **form data** with `vial.py`.
+    6. How to **combine a list of strings**.
+    7. How to use a **list comprehension** or **functional programming**.
+    8. How a **decorator** works.
+    9. How to do basic styling to a **HTML** element using **CSS**.
+
+    <div class="alert success-bg" markdown="1">
+
+    ### <i class="icon icon-medium">{{ "help" | embed_icon }}</i> Sample Questions
+
+    How would you do the following:
+
+    1. Use `vial.py` to implement **REST** endpoints for viewing all the
+    **conferences** and the **colleges** within a particular **conference**.
+
+    2. Use `render_template` for one of the endpoints.
+
+    3. Use **CSS** to stylize one of the end points.
+
+    </div>
+
+    ## Calling REST API
+
+    You should be familiar with the following:
+
+    1. How to use `curl` to talk to a **REST** endpoint.
+    2. How to use `requests` to talk to a **REST** endpoint.
+    3. How to use `concurrent.futures`.
+    4. What **system calls** are used in **networking** and **processes**.
+
+    <div class="alert success-bg" markdown="1">
+
+    ### <i class="icon icon-medium">{{ "help" | embed_icon }}</i> Sample Questions
+
+    How would you do the following:
+
+    1. Use `curl` to view the list of colleges from a particular college.
+
+    2. Use `requests` to view all the conferences.
+
+    </div>
+
+    ## Hacking
+
+    You should be familiar with the following:
+
+    1. How to **find** files.
+    2. How to send a **signal** to a process.
+    3. How to sort and extract data in a **Python** script.
+    4. How to read and write a **JSON** file in **Python**.
+    5. How to perform a **HTTP** `POST` with `requests` in **Python**.
+
+    <div class="alert success-bg" markdown="1">
+
+    ### <i class="icon icon-medium">{{ "help" | embed_icon }}</i> Sample Questions
+
+    How would you do the following:
+
+    1. Find all the **Python** files in your `assignments` repository.
+    2. Terminate the `playlist_server.py` from **Homework 09** *gracefully* from another terminal.
+    3. Submit the `answers.json` from **Homework 09** to `dredd.h4x0r.space` using **Python**.
+
+    </div>
