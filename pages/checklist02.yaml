@@ -242,7 +242,7 @@ body:       |
         <td>Display first few lines of input.</td>
       </tr>
       <tr class="success-bg">
-        <td class="centered"><b>head</b></td>
+        <td class="centered"><b>tail</b></td>
         <td>Display last few lines of input.</td>
       </tr>
     </tbody>
