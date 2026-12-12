@@ -186,7 +186,8 @@ body:       |
     2. How to send a **signal** to a process.
     3. How to sort and extract data in a **Python** script.
     4. How to read and write a **JSON** file in **Python**.
-    5. How to perform a **HTTP** `POST` with `requests` in **Python**.
+    5. How to scan for an open **port** on a remote machine.
+    6. How to perform a **HTTP** `POST` with `requests` in **Python**.
 
     <div class="alert success-bg" markdown="1">
 
