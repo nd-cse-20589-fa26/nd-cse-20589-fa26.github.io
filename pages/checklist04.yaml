@@ -85,7 +85,8 @@ body:       |
     3. How to copy **files** and **directories**.
     4. How to use **relative paths**.
     5. How to construct **pipelines** using common **filters**.
-    6. How to run a **Python** script.
+    6. How **I/O** redirection in a **pipeline** works.
+    7. How to run a **Python** script.
 
     <div class="alert success-bg" markdown="1">
 
